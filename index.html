@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Passaporte Empreendedor Rural | Experimenta viver e trabalhar no interior</title>
+<meta name="description" content="De 1 a 3 meses para viver e trabalhar no interior antes de mudares de vida, com casa, coworking, mentor e padrinho local.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: site de produto; hero com passaporte 3D, depois secções alternadas branco / verde como páginas de um passaporte */
+:root{
+  --cream:#FFFFFF; --paper:#F6F6F3; --navy:#33503A; --navy-2:#4A6B4C; --night:#22382A;
+  --gold:#E0B94F; --gold-deep:#7A5C14; --ink:#1F2A21; --ink-soft:#555A55; --line:#E1E3DD;
+  --red-ink:#a3463b; --green-ink:#3e6b52; --blue-ink:#3F6377;
+  --font:"Manrope",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --w:250px; --h:350px; --d:22px;
+}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:0 auto}
+h1,h2,h3{margin:0;text-wrap:balance;color:var(--navy)}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold-deep)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--font);border-radius:999px;padding:13px 24px;border:0;cursor:pointer;text-decoration:none}
+.btn-gold{background:linear-gradient(112deg, #B98A36 0%, #F8E3A2 28%, #CD9C41 52%, #FFF1C4 76%, #B98A36 100%);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(255,255,255,.35)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* faixa de protótipo */
+.proto{background:var(--night);color:#D9E1D6;font-size:12px;text-align:center;padding-block:8px}
+
+/* topo */
+.top{background:#fff;border-bottom:1px solid var(--line);padding-block:16px}
+.top .in{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;letter-spacing:.04em;font-size:14px}
+.brand svg{width:30px;height:30px}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{color:var(--ink-soft);text-decoration:none;font-weight:600}
+.top nav a:hover{color:var(--navy)}
+
+/* hero */
+.hero{background:radial-gradient(90% 120% at 75% 40%,var(--navy-2),var(--navy) 55%,var(--night));color:var(--cream);padding-block:56px 72px;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{color:var(--cream);font-size:clamp(34px,5.4vw,58px);line-height:1.04;font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{font-size:18px;color:#E6ECE4;max-width:30em;margin-top:18px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .eyebrow{color:var(--gold)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:13px;color:#D0DACD}
+.facts b{display:block;font-size:22px;color:var(--cream);font-weight:800}
+
+/* passaporte 3D */
+.stage{height:440px;display:grid;place-items:center;perspective:1300px;cursor:grab;touch-action:pan-y;user-select:none;position:relative}
+.stage:active{cursor:grabbing}
+.stage .tip{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:12.5px;color:#C2CEBF}
+.pp{width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transition:translate .9s cubic-bezier(.3,.1,.2,1)}
+.pp.open{translate:calc(var(--w) * .5) 0}
+.face{position:absolute;backface-visibility:hidden}
+.f-back{inset:0;background:var(--navy);border-radius:4px 14px 14px 4px;transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.f-spine{width:var(--d);height:100%;left:calc((var(--w) - var(--d))/2);background:linear-gradient(90deg,#22382A,#4A6B4C,#22382A);transform:rotateY(-90deg) translateZ(calc(var(--w)/2));border-radius:3px}
+.f-edge{width:var(--d);height:96%;top:2%;left:calc((var(--w) - var(--d))/2);background:repeating-linear-gradient(90deg,#ECECE6 0 2px,#CFD0C8 2px 3px);transform:rotateY(90deg) translateZ(calc(var(--w)/2 - 4px))}
+.f-top,.f-bot{width:96%;left:0;height:var(--d);top:calc((var(--h) - var(--d))/2);background:repeating-linear-gradient(0deg,#ECECE6 0 2px,#CFD0C8 2px 3px)}
+.f-top{transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 5px))}
+.f-bot{transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - 5px))}
+.f-page{inset:4px 6px 4px 0;background:var(--paper);border-radius:2px 10px 10px 2px;transform:translateZ(calc(var(--d)/2 - 2px));padding:18px 16px;display:flex;flex-direction:column;gap:10px;color:var(--ink);overflow:hidden}
+.f-page::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 110% 120%,transparent 0 9px,rgba(224,185,79,.2) 9px 10px)}
+.f-page>*{position:relative}
+.cover{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;transform:translateZ(calc(var(--d)/2));transition:transform 1s cubic-bezier(.3,.1,.2,1)}
+.pp.open .cover{transform:translateZ(calc(var(--d)/2)) rotateY(-168deg)}
+.c-front{inset:0;background:var(--navy);border-radius:4px 14px 14px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--gold);text-align:center;box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(224,185,79,.15)}
+.c-front .a{font-size:11px;letter-spacing:.3em;font-weight:700}
+.c-front .b{font-size:20px;letter-spacing:.28em;font-weight:800}
+.c-front .c{font-size:10.5px;letter-spacing:.26em;font-weight:700}
+.c-front svg{width:44%}
+.c-front .chip{position:absolute;bottom:20px;width:26px;height:18px;border:1.5px solid var(--gold);border-radius:4px;opacity:.8}
+.c-in{inset:0;background:#ECECE6;border-radius:14px 4px 4px 14px;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;gap:6px;font-size:11px;color:var(--ink-soft)}
+.c-in b{color:var(--navy);font-size:13px}
+.idrow{display:grid;grid-template-columns:62px 1fr;gap:10px}
+.idphoto{aspect-ratio:3/4;border-radius:4px;background:linear-gradient(160deg,#E6E8E1,#C9CEC3);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navy)}
+.idk{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+.idv{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.mini-stamps{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ms{border:2px double currentColor;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;text-align:center;font-size:6.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;opacity:.85}
+.mrz{margin-top:auto;font-family:var(--mono);font-size:7.3px;letter-spacing:.04em;background:#E9EBE4;padding:5px 6px;border-radius:3px;white-space:pre;overflow:hidden;color:#3a3a3a}
+
+/* secções */
+section.sec{padding-block:80px}
+.sec-head{display:flex;flex-direction:column;gap:10px;max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.1}
+.sec-head p{color:var(--ink-soft);font-size:17px}
+.dark{background:var(--navy);color:var(--cream)}
+.dark h2,.dark h3{color:var(--cream)}
+.dark .sec-head p{color:#D9E1D6}
+.dark .eyebrow{color:var(--gold)}
+
+/* diário */
+.diary{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
+.who{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;position:sticky;top:20px}
+.who .av{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:20px}
+.who h3{font-size:20px}
+.who p{font-size:14px;color:var(--ink-soft)}
+.who .tag{font-size:11px;color:var(--gold-deep);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.entries{display:flex;flex-direction:column;gap:0;position:relative}
+.entries::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;border-left:2px dashed #C2C7BC}
+.entry{display:grid;grid-template-columns:64px 1fr;gap:18px;padding-bottom:30px;min-width:0}
+.entry .st{width:64px;height:64px;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;background:var(--cream);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-align:center;line-height:1.2;position:relative;rotate:var(--r)}
+.entry .day{font-family:var(--mono);font-size:12px;color:var(--gold-deep);font-weight:600}
+.entry h3{font-size:19px;margin:2px 0 6px}
+.entry p{color:var(--ink-soft);font-size:15.5px;max-width:34em}
+.entry .gets{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.entry .gets span{font-size:12px;font-weight:700;color:var(--navy);background:#E9EDE6;border-radius:999px;padding:4px 10px}
+
+/* mapa */
+.mapwrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.map{background:#F1F2EE;border-radius:18px;padding:10px;border:1px solid var(--line)}
+.map svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-direction:column;gap:16px}
+.leg{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:none;border:0;padding:10px;border-radius:12px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.leg:hover,.leg.on{background:#F1F2EE}
+.leg .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(112deg, #B98A36 0%, #F8E3A2 28%, #CD9C41 52%, #FFF1C4 76%, #B98A36 100%);color:var(--ink);font-weight:800;font-family:var(--mono)}
+.leg b{display:block;color:var(--navy);font-size:16px}
+.leg span{font-size:14px;color:var(--ink-soft)}
+.pin{cursor:pointer}
+.pin circle.halo{transition:r .3s}
+.pin.on circle.halo{r:22}
+
+/* perfis */
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prof{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.prof .k{font-family:var(--mono);font-size:11px;color:var(--gold-deep)}
+.prof h3{font-size:19px}
+.prof p{font-size:14.5px;color:var(--ink-soft)}
+.prof .route{margin-top:auto;padding-top:12px;border-top:1px dashed #C2C7BC;font-size:13px;font-weight:700;color:var(--navy)}
+
+/* perguntas */
+.faq{display:flex;flex-direction:column;max-width:760px}
+details{border-bottom:1px solid var(--line);padding-block:18px}
+summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold-deep);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--ink-soft);max-width:40em}
+
+/* candidatura */
+.apply{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+form{display:flex;flex-direction:column;gap:16px}
+.fl label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D9E1D6;font-weight:700;margin-bottom:6px}
+.fl input,.fl select{width:100%;font:600 16px var(--font);color:var(--cream);background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 14px}
+.fl select option{color:#111}
+.fl input::placeholder{color:#B4C2B1}
+.small{font-size:12.5px;color:#B4C2B1}
+.ticket{background:var(--paper);color:var(--ink);border-radius:16px;padding:22px;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ticket::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 110% 120%,transparent 0 9px,rgba(224,185,79,.2) 9px 10px);pointer-events:none}
+.ticket>*{position:relative}
+.t-head{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-deep)}
+.t-grid{display:grid;grid-template-columns:90px 1fr;gap:16px;margin-top:16px}
+.t-photo{aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#E6E8E1,#C9CEC3);display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--navy)}
+.t-k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+.t-v{font-size:15px;font-weight:700;margin-bottom:8px;word-break:break-word}
+.t-mrz{margin-top:16px;font-family:var(--mono);font-size:clamp(8px,1.9vw,11px);background:#E9EBE4;padding:8px;border-radius:5px;white-space:pre;overflow:hidden;color:#3a3a3a}
+.t-stamp{position:absolute;right:18px;top:62px;border:3px solid var(--green-ink);color:var(--green-ink);border-radius:8px;padding:6px 10px;font-weight:800;letter-spacing:.12em;font-size:13px;rotate:-10deg;opacity:.9;text-align:center;line-height:1.2;background:rgba(255,255,255,.7)}
+.t-stamp small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.02em;font-weight:600}
+.t-stamp.go{animation:thump .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thump{from{transform:scale(2);opacity:0}to{transform:scale(1);opacity:.9}}
+
+footer{background:var(--night);color:#B4C2B1;padding-block:36px;font-size:13px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--cream)}
+
+@media (max-width:860px){
+  .hero .in,.diary,.mapwrap,.apply{grid-template-columns:1fr}
+  .stage{height:420px}
+  .who{position:static}
+  .profiles{grid-template-columns:1fr}
+  .top nav{display:none}
+}
+@media (max-width:420px){
+  :root{--w:200px;--h:280px;--d:18px}
+  .stage{height:350px}
+  .f-page{padding:12px 10px;gap:6px}
+  .ms{width:42px;height:42px;font-size:5.5px}
+  section.sec{padding-block:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pp,.cover{transition:none}
+  .t-stamp.go{animation:none}
+}
+
+a.route{text-underline-offset:3px}
+.bn{line-height:1.2;letter-spacing:0;font-size:16px}.bn small{display:block;font-size:12.5px;font-weight:500;color:var(--ink-soft)}
+/* candidatura em passos */
+.apply{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:32px;align-items:start}
+.apply .ticket{position:sticky;top:20px}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:32px}
+.dark .card h3{color:var(--ink);font-size:24px;outline:none}
+.card .sd{color:var(--ink-soft);margin:4px 0 22px}
+.prog{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prog li{border-top:4px solid #DFE2DB;padding-top:10px;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--ink-soft)}
+.prog li.on,.prog li.ok{border-color:var(--navy);color:var(--navy)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+.full{grid-column:1/-1}
+.card fieldset{border:0;margin:0;padding:0;min-width:0}
+.card .fl label,.card .fl legend{display:block;padding:0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;margin-bottom:7px}
+.card .fl label i{font-style:normal;font-weight:500;color:var(--ink-soft)}
+.card input:not([type=radio]):not([type=checkbox]),.card select,.card textarea{width:100%;font:500 16px var(--font);color:var(--ink);background:#fff;border:1.5px solid #B9BFB4;border-radius:10px;padding:12px 14px}
+.card textarea{resize:vertical;min-height:104px;display:block}
+.card .fl ::placeholder,.card .fl input::placeholder{color:#6F766D}
+.card :is(input,select,textarea):focus-visible{outline:3px solid #A9C0AA;outline-offset:1px;border-color:var(--navy)}
+.card .bad :is(input,select,textarea){border-color:#A3322A}
+.err{color:#A3322A;font-size:14px;font-weight:600}.err:not(:empty){margin-top:6px}
+.hint{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--ink-soft);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.card .fl label.chip-o{position:relative;margin:0;cursor:pointer;font-weight:600}
+.chip-o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip-o span{display:block;border:1.5px solid #B9BFB4;border-radius:10px;padding:10px 14px;font-size:15px}
+.chip-o input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip-o input:focus-visible+span{outline:3px solid #A9C0AA;outline-offset:2px}
+.card .ok{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;cursor:pointer}
+.ok input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#33503A}
+.nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 12px}.nav #bNext{margin-left:auto}
+.btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.card .small{color:var(--ink-soft)}
+.card [hidden]{display:none!important}
+#done{outline:none}
+#done dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 24px;padding:18px 0;border-block:1px solid var(--line)}
+#done dt{color:var(--ink-soft)}#done dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#done h4{margin:0 0 8px;font-size:17px}#done .nx{margin:0 0 24px;padding-left:20px}#done .nx li{margin-bottom:6px}
+.t-stamp{top:auto;right:auto;left:10px;bottom:88px;font-size:11px;padding:4px 6px}
+@media (max-width:860px){.apply{grid-template-columns:minmax(0,1fr)}.apply .ticket{position:relative;top:0}}
+@media (max-width:560px){.card{padding:22px 18px}.fg{grid-template-columns:minmax(0,1fr)}.prog li{flex-direction:column;align-items:flex-start;gap:0;font-size:13px}}
+</style>
+
+<div class="proto gut">Proposta da equipa The Innovators para a Rural Move · não é um site oficial da Rural Move nem do Rural Impact Hub</div>
+
+<div class="top gut"><div class="in">
+  <div class="brand">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#33503A" stroke-width="6"/><circle cx="60" cy="50" r="12" fill="#33503A"/><path d="M22 84 Q42 64 60 77 Q78 62 98 82 Z" fill="#33503A"/></svg>
+    <span class="bn">Passaporte Empreendedor Rural<small>Vive e trabalha no interior antes de decidir</small></span>
+  </div>
+  <nav aria-label="Secções">
+    <a href="#ruralmove">Rural Move</a><a href="#percurso">Percurso</a><a href="#territorio">Território</a><a href="#perfis">Para quem</a><a href="#perguntas">Perguntas</a><a href="#candidatura">Candidatura</a>
+  </nav>
+</div></div>
+
+<section class="hero gut"><div class="in">
+  <div>
+    <div class="eyebrow">Rural Impact Hub, uma iniciativa da Rural Move</div>
+    <h1 style="margin-top:14px">Experimenta o interior <em>antes</em> de mudar de vida.</h1>
+    <p class="lead">Um passe de 90 dias com casa, secretária, mentor e um padrinho local. Vives no território, testas o teu negócio e só depois decides se ficas.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#candidatura">Pedir o meu passaporte</a>
+      <button class="btn btn-ghost" id="openPP" type="button">Abrir o passaporte</button>
+    </div>
+    <div class="facts">
+      <div><b>90 dias</b>de teste no território</div>
+      <div><b>4 vistos</b>casa, coworking, mentor, roteiro</div>
+      <div><b>1.ª edição</b>piloto em 2027</div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage" aria-label="Passaporte em 3D. Arrasta para rodar.">
+    <div class="pp" id="pp">
+      <div class="face f-back"></div>
+      <div class="face f-spine"></div>
+      <div class="face f-edge"></div>
+      <div class="face f-top"></div>
+      <div class="face f-bot"></div>
+      <div class="face f-page">
+        <div style="display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.16em;font-weight:700;color:var(--gold-deep)"><span>TITULAR</span><span>PRT</span></div>
+        <div class="idrow">
+          <div class="idphoto" id="ppInit">MF</div>
+          <div>
+            <div class="idk">Nome</div><div class="idv" id="ppName">Marta Fernandes</div>
+            <div class="idk">Ideia</div><div class="idv" id="ppIdea">Atelier de lã</div>
+            <div class="idk">Destino</div><div class="idv" id="ppPlace">Miranda do Douro</div>
+          </div>
+        </div>
+        <div class="mini-stamps">
+          <div class="ms" style="color:var(--blue-ink);rotate:-8deg">Candidatura<br>aceite</div>
+          <div class="ms" style="color:var(--green-ink);rotate:6deg">Chegada<br>dia 1</div>
+          <div class="ms" style="color:var(--red-ink);rotate:-3deg">Teste<br>dia 90</div>
+        </div>
+        <div class="mrz" id="ppMrz"></div>
+      </div>
+      <div class="cover">
+        <div class="face c-front">
+          <div class="a">RURAL IMPACT HUB</div>
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><linearGradient id="ouro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120"><stop offset="0" stop-color="#B98A36"/><stop offset=".28" stop-color="#F8E3A2"/><stop offset=".52" stop-color="#CD9C41"/><stop offset=".76" stop-color="#FFF1C4"/><stop offset="1" stop-color="#B98A36"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="none" stroke="url(#ouro)" stroke-width="4"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="url(#ouro)" stroke-width="1.5"/>
+            <circle cx="60" cy="50" r="11" fill="url(#ouro)"/>
+            <g stroke="url(#ouro)" stroke-width="3" stroke-linecap="round"><line x1="60" y1="27" x2="60" y2="33"/><line x1="42" y1="36" x2="46" y2="40"/><line x1="78" y1="36" x2="74" y2="40"/><line x1="36" y1="50" x2="42" y2="50"/><line x1="78" y1="50" x2="84" y2="50"/></g>
+            <path d="M24 82 Q42 64 60 76 Q78 62 96 80 Z" fill="url(#ouro)"/>
+            <path d="M28 88 Q60 78 92 88" stroke="url(#ouro)" stroke-width="2" fill="none"/>
+          </svg>
+          <div><div class="b">PASSAPORTE</div><div class="c" style="margin-top:6px">EMPREENDEDOR RURAL</div></div>
+          <div class="chip"></div>
+        </div>
+        <div class="face c-in">
+          <span>Este passaporte dá ao titular acesso prioritário ao Rural Impact Hub e aos municípios parceiros.</span>
+          <b>Boa viagem.</b>
+        </div>
+      </div>
+    </div>
+    <div class="tip">Arrasta para rodar · toca para abrir</div>
+  </div>
+</div></section>
+
+<section class="sec gut" id="ruralmove"><div class="in">
+  <div class="sec-head">
+    <div class="eyebrow">Quem está por trás</div>
+    <h2>Um programa pensado para a Rural Move</h2>
+    <p>O passaporte junta-se ao trabalho que a Rural Move já faz para levar pessoas e negócios para o interior.</p>
+  </div>
+  <div class="profiles">
+    <article class="prof"><h3>Rural Move</h3><p>Associação portuguesa com sede em Miranda do Douro. Apoia quem quer viver, trabalhar ou investir em territórios rurais.</p><a class="route" href="https://ruralmove.org/" target="_blank" rel="noopener">Conhecer a Rural Move</a></article>
+    <article class="prof"><h3>Rural Impact Hub</h3><p>É o projeto da Rural Move que apoia ideias de negócio com impacto no interior. É aqui que o passaporte acontece.</p><div class="route">Coworking, mentores e parceiros</div></article>
+    <article class="prof"><h3>Passaporte Empreendedor Rural</h3><p>É a proposta da nossa equipa para a Rural Move: deixar as pessoas experimentarem o interior antes de decidirem mudar-se.</p><div class="route">Piloto proposto para 2027</div></article>
+  </div>
+</div></section>
+
+<section class="sec gut" id="percurso" style="padding-top:0"><div class="in">
+  <div class="sec-head">
+    <div class="eyebrow">Diário de bordo</div>
+    <h2>Como são 90 dias com o passaporte</h2>
+    <p>Um percurso de exemplo, contado do lado de quem o vive.</p>
+  </div>
+  <div class="diary">
+    <aside class="who">
+      <div class="av">MF</div>
+      <div class="tag">Perfil de exemplo</div>
+      <h3>Marta, 29 anos</h3>
+      <p>Designer têxtil em Lisboa. Quer abrir um atelier com lã de ovelhas da região, mas nunca viveu fora da cidade e não conhece ninguém no interior.</p>
+    </aside>
+    <div class="entries">
+      <div class="entry" style="color:var(--blue-ink)">
+        <div class="st" style="--r:-8deg">Pedido<br>aceite</div>
+        <div><div class="day">DIA 0</div><h3>Envia a candidatura</h3><p>Descreve a ideia e escolhe o território. Em poucos dias recebe resposta e uma chamada com a equipa do Hub.</p>
+        <div class="gets"><span>Formulário online</span><span>Chamada de boas-vindas</span></div></div>
+      </div>
+      <div class="entry" style="color:var(--green-ink)">
+        <div class="st" style="--r:6deg">Chegada</div>
+        <div><div class="day">DIA 1</div><h3>Chega com a casa pronta</h3><p>Recebe as chaves, o kit de boas-vindas e janta com o padrinho, um morador que lhe apresenta a terra, os vizinhos e os produtores de lã.</p>
+        <div class="gets"><span>Alojamento</span><span>Kit de boas-vindas</span><span>Padrinho local</span></div></div>
+      </div>
+      <div class="entry" style="color:var(--navy)">
+        <div class="st" style="--r:-4deg">Semana<br>1 a 4</div>
+        <div><div class="day">DIAS 2 A 30</div><h3>Trabalha a partir do coworking</h3><p>Usa a secretária do Hub, reúne-se duas vezes por mês com o mentor e testa os primeiros protótipos com pessoas da região.</p>
+        <div class="gets"><span>Coworking</span><span>Mentoria</span></div></div>
+      </div>
+      <div class="entry" style="color:var(--red-ink)">
+        <div class="st" style="--r:8deg">Teste<br>validado</div>
+        <div><div class="day">DIAS 31 A 90</div><h3>Valida o negócio no terreno</h3><p>Vende numa feira local, fecha um acordo com dois pastores e percebe quanto custa viver ali de verdade.</p>
+        <div class="gets"><span>Contactos locais</span><span>Primeiras vendas</span></div></div>
+      </div>
+      <div class="entry" style="color:var(--gold-deep);padding-bottom:0">
+        <div class="st" style="--r:-6deg">Fica?</div>
+        <div><div class="day">DIA 90</div><h3>Decide se fica</h3><p>Se ficar, recebe o roteiro de instalação: incentivos, fornecedores e incubação no Hub. Se não ficar, leva a experiência e os contactos, sem ter mudado de vida às cegas.</p>
+        <div class="gets"><span>Roteiro de instalação</span><span>Incubação</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec gut mapa" id="territorio"><div class="in">
+  <div class="sec-head">
+    <div class="eyebrow">O território</div>
+    <h2>Tudo o que precisas, a poucos minutos</h2>
+    <p>O passaporte liga quatro pontos da vida no interior. Toca em cada um para ver o que encontras.</p>
+  </div>
+  <div class="mapwrap">
+    <div class="map">
+      <svg viewBox="0 0 520 380" role="img" aria-label="Mapa ilustrativo do território com a casa, o coworking, o padrinho e os produtores">
+        <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#CDD3C8"/></pattern></defs>
+        <rect width="520" height="380" fill="url(#dots)"/>
+        <path d="M455 0 C430 70 480 120 450 190 C425 250 470 300 445 380" stroke="#8FB3C9" stroke-width="18" fill="none" stroke-linecap="round" opacity=".8"/>
+        <text x="480" y="210" fill="#4F7084" font-family="Manrope, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2" transform="rotate(90 480 210)">RIO DOURO · ESPANHA</text>
+        <path d="M0 300 Q90 260 160 280 T330 250 T440 200" stroke="#BFCBB9" stroke-width="40" fill="none" opacity=".5"/>
+        <path id="road" d="M80 300 C140 230 170 210 230 190 S330 120 380 100" stroke="#3F5C40" stroke-width="3" stroke-dasharray="7 8" fill="none"/>
+        <path d="M230 190 C220 250 260 290 330 300" stroke="#3F5C40" stroke-width="3" stroke-dasharray="7 8" fill="none"/>
+        <g class="pin" data-k="0" transform="translate(80 300)"><circle class="halo" r="16" fill="rgba(224,185,79,.18)"/><circle r="10" fill="#E0B94F"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1F2A21">1</text><text y="34" text-anchor="middle" fill="#1F2A21" font-family="Manrope, system-ui, sans-serif" font-size="13" font-weight="700">A tua casa</text></g>
+        <g class="pin" data-k="1" transform="translate(230 190)"><circle class="halo" r="16" fill="rgba(224,185,79,.18)"/><circle r="10" fill="#E0B94F"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1F2A21">2</text><text y="-22" text-anchor="middle" fill="#1F2A21" font-family="Manrope, system-ui, sans-serif" font-size="13" font-weight="700">Coworking do Hub</text></g>
+        <g class="pin" data-k="2" transform="translate(380 100)"><circle class="halo" r="16" fill="rgba(224,185,79,.18)"/><circle r="10" fill="#E0B94F"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1F2A21">3</text><text y="-22" text-anchor="middle" fill="#1F2A21" font-family="Manrope, system-ui, sans-serif" font-size="13" font-weight="700">Casa do padrinho</text></g>
+        <g class="pin" data-k="3" transform="translate(330 300)"><circle class="halo" r="16" fill="rgba(224,185,79,.18)"/><circle r="10" fill="#E0B94F"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#1F2A21">4</text><text y="34" text-anchor="middle" fill="#1F2A21" font-family="Manrope, system-ui, sans-serif" font-size="13" font-weight="700">Produtores e feira</text></g>
+      </svg>
+    </div>
+    <div class="legend" id="legend">
+      <button class="leg" data-k="0" type="button"><span class="ic">1</span><span><b>A tua casa</b><span>1 a 3 meses numa casa com renda mais barata, combinada com o dono.</span></span></button>
+      <button class="leg" data-k="1" type="button"><span class="ic">2</span><span><b>Coworking do Hub</b><span>Secretária, internet e mentoria para o negócio.</span></span></button>
+      <button class="leg" data-k="2" type="button"><span class="ic">3</span><span><b>Casa do padrinho</b><span>Um morador que te apresenta a terra e as pessoas certas.</span></span></button>
+      <button class="leg" data-k="3" type="button"><span class="ic">4</span><span><b>Produtores e feira</b><span>Fornecedores, clientes e redes regionais do roteiro de instalação.</span></span></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec gut" id="perfis"><div class="in">
+  <div class="sec-head">
+    <div class="eyebrow">Para quem</div>
+    <h2>Três perfis, três viagens</h2>
+    <p>Perfis de exemplo de quem o passaporte quer ajudar.</p>
+  </div>
+  <div class="profiles">
+    <article class="prof"><div class="k">PERFIL A</div><h3>Tem uma ideia, falta-lhe o teste</h3><p>Quer lançar um negócio no interior, mas não sabe se há clientes nem fornecedores ali.</p><div class="route">Foco: mentoria e coworking</div></article>
+    <article class="prof"><div class="k">PERFIL B</div><h3>Quer mudar-se, tem medo de ficar sozinho</h3><p>Trabalha à distância ou é recém-licenciado. O que o trava é chegar sem casa e sem conhecer ninguém.</p><div class="route">Foco: alojamento e padrinho</div></article>
+    <article class="prof"><div class="k">PERFIL C</div><h3>Município que quer atrair pessoas</h3><p>Tem casas vazias e serviços à espera de gente nova, e precisa de quem prepare essas pessoas para ficar.</p><div class="route">Ganha: novos residentes e negócios</div></article>
+  </div>
+</div></section>
+
+<section class="sec gut" id="perguntas" style="padding-top:0"><div class="in">
+  <div class="sec-head">
+    <div class="eyebrow">Perguntas</div>
+    <h2>O que costumam perguntar</h2>
+  </div>
+  <div class="faq">
+    <details open><summary>Quanto custa?</summary><p>O participante paga uma mensalidade ao Hub e uma renda mais barata diretamente ao dono da casa. O kit e o roteiro são oferecidos por patrocinadores locais. A candidatura é gratuita.</p></details>
+    <details><summary>Quem organiza o passaporte?</summary><p>O passaporte foi pensado para o Rural Impact Hub, que é uma iniciativa da Rural Move. Para já é uma proposta académica da equipa The Innovators e ainda não abriu candidaturas reais.</p></details>
+    <details><summary>Preciso de ter uma empresa criada?</summary><p>Não. Basta uma ideia de negócio que queiras testar no território. A validação faz-se durante os 90 dias.</p></details>
+    <details><summary>E se no fim decidir não ficar?</summary><p>Não há problema. Sais com a experiência, os contactos e uma resposta clara, sem teres vendido a casa nem mudado de vida às cegas.</p></details>
+    <details><summary>Quantas vagas há?</summary><p>São 10 passaportes em 2027, em duas edições de 5 pessoas: março a junho e setembro a dezembro.</p></details>
+  </div>
+</div></section>
+
+<section class="sec dark gut" id="candidatura"><div class="in">
+  <div class="sec-head">
+    <div class="eyebrow">Candidatura</div>
+    <h2>Pede o teu passaporte</h2>
+    <p>São 3 passos e demora cerca de 5 minutos. A candidatura é gratuita e a resposta chega em 15 dias.</p>
+  </div>
+  <div class="apply">
+  <div class="card">
+    <form id="form" novalidate>
+      <ol class="prog" aria-label="Passos da candidatura"><li class="on"><b>1</b><span>Sobre ti</span></li><li><b>2</b><span>O teu negócio</span></li><li><b>3</b><span>A tua estadia</span></li></ol>
+<div class="step" data-s="1" ><h3 tabindex="-1">Sobre ti</h3><p class="sd">Para sabermos quem és e como te contactar.</p><div class="fg"><div class="fl full"><label for="aName">Nome completo</label><input id="aName" name="aName" type="text" placeholder="O teu nome" required maxlength="60" autocomplete="name" aria-describedby="aName-e"><div class="err" id="aName-e"></div></div><div class="fl "><label for="aMail">E-mail</label><input id="aMail" name="aMail" type="email" placeholder="nome@exemplo.pt" required maxlength="80" autocomplete="email" aria-describedby="aMail-e"><div class="err" id="aMail-e"></div></div><div class="fl "><label for="aTel">Telemóvel</label><input id="aTel" name="aTel" type="tel" placeholder="912 345 678" required maxlength="20" autocomplete="tel" aria-describedby="aTel-e"><div class="err" id="aTel-e"></div></div><div class="fl "><label for="aAge">Idade</label><input id="aAge" name="aAge" type="number" placeholder="18 ou mais" required min="18" max="99" inputmode="numeric" aria-describedby="aAge-e"><div class="err" id="aAge-e"></div></div><div class="fl "><label for="aDist">Onde vives</label><select id="aDist" name="aDist" required aria-describedby="aDist-e"><option value="">Escolhe uma opção</option><option>Aveiro</option><option>Beja</option><option>Braga</option><option>Bragança</option><option>Castelo Branco</option><option>Coimbra</option><option>Évora</option><option>Faro</option><option>Guarda</option><option>Leiria</option><option>Lisboa</option><option>Portalegre</option><option>Porto</option><option>Santarém</option><option>Setúbal</option><option>Viana do Castelo</option><option>Vila Real</option><option>Viseu</option><option>Açores</option><option>Madeira</option><option>Fora de Portugal</option></select><div class="err" id="aDist-e"></div></div><div class="fl full"><label for="aJob">Situação profissional</label><select id="aJob" name="aJob" required aria-describedby="aJob-e"><option value="">Escolhe uma opção</option><option>Trabalho por conta de outrem</option><option>Trabalho por conta própria</option><option>Estou em teletrabalho ou regime híbrido</option><option>Estudo</option><option>Estou à procura de emprego</option><option>Outra</option></select><div class="err" id="aJob-e"></div></div><fieldset class="fl full" data-g="lig" ><legend>Que ligação tens ao interior?</legend><div class="chips"><label class="chip-o"><input type="checkbox" name="lig" value="Tenho família lá"><span>Tenho família lá</span></label><label class="chip-o"><input type="checkbox" name="lig" value="Cresci lá"><span>Cresci lá</span></label><label class="chip-o"><input type="checkbox" name="lig" value="Passo lá férias"><span>Passo lá férias</span></label><label class="chip-o"><input type="checkbox" name="lig" value="Ainda não tenho nenhuma"><span>Ainda não tenho nenhuma</span></label></div><div class="err" id="lig-e"></div></fieldset></div></div><div class="step" data-s="2" hidden><h3 tabindex="-1">O teu negócio</h3><p class="sd">Não precisas de ter empresa criada. Basta uma ideia que queiras testar.</p><div class="fg"><div class="fl full"><label for="aIdea">Nome da tua ideia de negócio</label><input id="aIdea" name="aIdea" type="text" placeholder="Ex.: queijaria artesanal" required maxlength="40" aria-describedby="aIdea-e"><div class="err" id="aIdea-e"></div></div><div class="fl "><label for="aArea">Área do negócio</label><select id="aArea" name="aArea" required aria-describedby="aArea-e"><option value="">Escolhe uma opção</option><option>Agricultura e produtos alimentares</option><option>Turismo e alojamento</option><option>Artesanato e design</option><option>Tecnologia e serviços digitais</option><option>Serviços à comunidade</option><option>Comércio</option><option>Outra</option></select><div class="err" id="aArea-e"></div></div><div class="fl "><label for="aFase">Em que fase está?</label><select id="aFase" name="aFase" required aria-describedby="aFase-e"><option value="">Escolhe uma opção</option><option>Só uma ideia</option><option>Já fiz pesquisa ou contactos</option><option>Tenho um protótipo ou primeiros clientes</option><option>Já tenho o negócio a funcionar</option></select><div class="err" id="aFase-e"></div></div><div class="fl full"><label for="aDesc">Descreve o teu negócio</label><textarea id="aDesc" name="aDesc" rows="4" maxlength="500" minlength="40" placeholder="O que vais vender ou fazer, e para quem?" required aria-describedby="aDesc-h aDesc-e"></textarea><div class="hint" id="aDesc-h">Escreve pelo menos 40 caracteres. <span class="cnt" data-for="aDesc">0/500</span></div><div class="err" id="aDesc-e"></div></div><div class="fl full"><label for="aTeste">O que queres testar durante a estadia?</label><textarea id="aTeste" name="aTeste" rows="4" maxlength="500" minlength="20" placeholder="Ex.: saber se há clientes, encontrar fornecedores, experimentar preços…" required aria-describedby="aTeste-h aTeste-e"></textarea><div class="hint" id="aTeste-h">Escreve pelo menos 20 caracteres. <span class="cnt" data-for="aTeste">0/500</span></div><div class="err" id="aTeste-e"></div></div><fieldset class="fl full" data-g="ajuda" ><legend>Em que precisas de ajuda do mentor?</legend><div class="chips"><label class="chip-o"><input type="checkbox" name="ajuda" value="Encontrar clientes"><span>Encontrar clientes</span></label><label class="chip-o"><input type="checkbox" name="ajuda" value="Plano de negócio e contas"><span>Plano de negócio e contas</span></label><label class="chip-o"><input type="checkbox" name="ajuda" value="Apoios e financiamento"><span>Apoios e financiamento</span></label><label class="chip-o"><input type="checkbox" name="ajuda" value="Licenças e burocracia"><span>Licenças e burocracia</span></label><label class="chip-o"><input type="checkbox" name="ajuda" value="Fornecedores locais"><span>Fornecedores locais</span></label><label class="chip-o"><input type="checkbox" name="ajuda" value="Divulgação"><span>Divulgação</span></label></div><div class="err" id="ajuda-e"></div></fieldset></div></div><div class="step" data-s="3" hidden><h3 tabindex="-1">A tua estadia</h3><p class="sd">Para escolhermos a casa, o mentor e o padrinho certos para ti.</p><div class="fg"><fieldset class="fl full" data-g="aWhen" ><legend>Em que edição queres participar?</legend><div class="chips"><label class="chip-o"><input type="radio" name="aWhen" value="1.ª edição: março a junho de 2027"><span>1.ª edição: março a junho de 2027</span></label><label class="chip-o"><input type="radio" name="aWhen" value="2.ª edição: setembro a dezembro de 2027"><span>2.ª edição: setembro a dezembro de 2027</span></label></div><div class="err" id="aWhen-e"></div></fieldset><fieldset class="fl " data-g="aDur" ><legend>Quanto tempo queres ficar?</legend><div class="chips"><label class="chip-o"><input type="radio" name="aDur" value="1 mês"><span>1 mês</span></label><label class="chip-o"><input type="radio" name="aDur" value="2 meses"><span>2 meses</span></label><label class="chip-o"><input type="radio" name="aDur" value="3 meses"><span>3 meses</span></label></div><div class="err" id="aDur-e"></div></fieldset><fieldset class="fl " data-g="aQuem" ><legend>Com quem vais?</legend><div class="chips"><label class="chip-o"><input type="radio" name="aQuem" value="Sozinho/a"><span>Sozinho/a</span></label><label class="chip-o"><input type="radio" name="aQuem" value="Com companheiro/a"><span>Com companheiro/a</span></label><label class="chip-o"><input type="radio" name="aQuem" value="Com família"><span>Com família</span></label><label class="chip-o"><input type="radio" name="aQuem" value="Com amigos ou sócios"><span>Com amigos ou sócios</span></label></div><div class="err" id="aQuem-e"></div></fieldset><fieldset class="fl full" data-g="aCasa" ><legend>Que tipo de casa preferes?</legend><div class="chips"><label class="chip-o"><input type="radio" name="aCasa" value="Quarto em casa partilhada (mais barato)"><span>Quarto em casa partilhada (mais barato)</span></label><label class="chip-o"><input type="radio" name="aCasa" value="Casa só para mim"><span>Casa só para mim</span></label><label class="chip-o"><input type="radio" name="aCasa" value="Tanto faz"><span>Tanto faz</span></label></div><div class="err" id="aCasa-e"></div></fieldset><div class="fl full"><label for="aMotivo">Porque queres viver no interior?</label><textarea id="aMotivo" name="aMotivo" rows="4" maxlength="500" minlength="40" placeholder="Conta-nos o que te leva a querer experimentar." required aria-describedby="aMotivo-h aMotivo-e"></textarea><div class="hint" id="aMotivo-h">Escreve pelo menos 40 caracteres. <span class="cnt" data-for="aMotivo">0/500</span></div><div class="err" id="aMotivo-e"></div></div><div class="fl "><label for="aFica">Se correr bem, pensas ficar?</label><select id="aFica" name="aFica" required aria-describedby="aFica-e"><option value="">Escolhe uma opção</option><option>Sim, de certeza</option><option>Provavelmente sim</option><option>Ainda não sei</option></select><div class="err" id="aFica-e"></div></div><div class="fl "><label for="aComo">Como conheceste o passaporte?</label><select id="aComo" name="aComo" required aria-describedby="aComo-e"><option value="">Escolhe uma opção</option><option>Instagram</option><option>LinkedIn</option><option>Universidade</option><option>Município</option><option>Recomendação de um participante</option><option>Notícia</option><option>Outro</option></select><div class="err" id="aComo-e"></div></div><div class="fl full" data-c><label class="ok"><input type="checkbox" id="aRgpd" required><span>Aceito que os meus dados sejam usados apenas para avaliar esta candidatura.</span></label><div class="err" id="aRgpd-e"></div></div></div></div>
+      <div class="nav"><button class="btn btn-line" type="button" id="bBack" hidden>Voltar</button><button class="btn btn-gold" type="submit" id="bNext">Continuar</button></div>
+      <p class="small">Simulação do pitch. Nada é enviado nem guardado.</p>
+    </form>
+    <div id="done" hidden tabindex="-1">
+      <h3>Candidatura recebida</h3>
+      <p class="sd"><b id="dName"></b>, já temos a tua candidatura. O número é <b id="dNum"></b>.</p>
+      <dl id="dSum"></dl>
+      <h4>O que acontece a seguir</h4>
+      <ol class="nx"><li>A equipa do Hub lê a tua candidatura e responde em 15 dias.</li><li>Se fores pré-selecionado, fazes uma entrevista por videochamada.</li><li>Com a vaga confirmada, conheces o mentor e o padrinho e escolhes a casa.</li></ol>
+      <button class="btn btn-line" type="button" id="bNew">Fazer outra candidatura</button>
+      <p class="small">Simulação do pitch. Nada foi enviado nem guardado.</p>
+    </div>
+  </div>
+  <div class="ticket" id="ticket">
+    <div class="t-head"><span>Passaporte Empreendedor Rural</span><span>PRT</span></div>
+    <div class="t-grid">
+      <div class="t-photo" id="tInit">?</div>
+      <div style="min-width:0">
+        <div class="t-k">Titular</div><div class="t-v" id="tName"></div>
+        <div class="t-k">Vem de</div><div class="t-v" id="tDist"></div>
+        <div class="t-k">Negócio</div><div class="t-v" id="tIdea"></div>
+        <div class="t-k">Partida</div><div class="t-v" id="tWhen"></div>
+        <div class="t-k">Duração</div><div class="t-v" id="tDur"></div>
+      </div>
+    </div>
+    <div id="tStampHolder" aria-live="polite"></div>
+    <div class="t-mrz" id="tMrz"></div>
+  </div>
+  </div>
+</div></section>
+
+<footer class="gut"><div class="in">
+  <div><b>The Innovators</b> · Ana Martim · Ana Sofia Teixeira · Beatriz Osório · Mara Pinto</div>
+  <div>Proposta para o Rural Impact Hub, uma iniciativa da Rural Move · Desenvolvimento de Novos Produtos, Universidade da Maia</div>
+</div></footer>
+
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clean=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z ]/g,'').trim();
+  const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);
+  function mrz(name,tail){
+    const p=clean(name).split(/\s+/).filter(Boolean);
+    const last=p.length>1?p[p.length-1]:(p[0]||'TITULAR');
+    const first=p.length>1?p.slice(0,-1).join('<'):'';
+    return pad('P<PRT'+last+'<<'+first,44)+'\n'+pad(tail,44);
+  }
+  const initials=n=>{const p=clean(n).split(/\s+/).filter(Boolean);return p.length?p[0][0]+(p.length>1?p[p.length-1][0]:''):'?'};
+
+  /* passaporte 3D */
+  const pp=document.getElementById('pp'),stage=document.getElementById('stage');
+  document.getElementById('ppMrz').textContent=mrz('Marta Fernandes','PER2027001<4PRTMIRANDA<DO<DOURO<<RIHU');
+  let rx=-8,ry=-28,tx=-8,ty=-28,drag=null,moved=false,open=false,t0=performance.now();
+  function setOpen(v){open=v;pp.classList.toggle('open',v);if(v){tx=6;ty=-8}}
+  stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx:tx,ry:ty};moved=false;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{
+    if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+    ty=drag.ry+dx*.45; tx=Math.max(-35,Math.min(35,drag.rx-dy*.3));
+  });
+  stage.addEventListener('pointerup',()=>{if(drag&&!moved)setOpen(!open);drag=null;t0=performance.now()});
+  stage.addEventListener('pointercancel',()=>{drag=null});
+  document.getElementById('openPP').onclick=()=>{setOpen(true);stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
+  function frame(t){
+    if(!drag&&!open&&!reduce&&t-t0>1500){ty+=.12;tx=-8+Math.sin(t/1400)*4}
+    rx+=(tx-rx)*.12; ry+=(ty-ry)*.12;
+    pp.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  // ao abrir, trazer o ângulo para a frente pelo caminho mais curto
+  const _set=setOpen; setOpen=function(v){ if(v){ty=Math.round(ty/360)*360-8} _set(v) };
+
+  /* mapa */
+  const pins=[...document.querySelectorAll('.pin')],legs=[...document.querySelectorAll('.leg')];
+  function pick(k){pins.forEach(p=>p.classList.toggle('on',p.dataset.k==k));legs.forEach(l=>l.classList.toggle('on',l.dataset.k==k))}
+  pins.forEach(p=>p.addEventListener('click',()=>pick(p.dataset.k)));
+  legs.forEach(l=>{l.addEventListener('click',()=>pick(l.dataset.k));l.addEventListener('mouseenter',()=>pick(l.dataset.k))});
+  pick(0);
+
+  /* candidatura */
+  const $=i=>document.getElementById(i),form=$('form'),steps=[...form.querySelectorAll('.step')],prog=[...form.querySelectorAll('.prog li')];
+  let cur=1,num='';
+  const val=i=>$(i).value.trim(),pickd=n=>[...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value);
+  function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h}
+  const ed=()=>(pickd('aWhen')[0]||'');
+  function live(){
+    $('tName').textContent=val('aName')||'O teu nome';
+    $('tDist').textContent=val('aDist')||'A tua terra';
+    $('tIdea').textContent=val('aIdea')||'A tua ideia';
+    $('tWhen').textContent=ed()?(ed()[0]=='1'?'Março de 2027':'Setembro de 2027'):'A escolher';
+    $('tDur').textContent=pickd('aDur')[0]||'1 a 3 meses';
+    $('tInit').textContent=initials($('aName').value);
+    num='PER-2027-'+String(Math.abs(hash(val('aName')+val('aMail')))%900+100);
+    $('tMrz').textContent=mrz($('aName').value,num.replace(/-/g,'')+'<4PRTMIRANDA<DO<DOURO<<RIHU');
+    form.querySelectorAll('.cnt').forEach(c=>c.textContent=$(c.dataset.for).value.length+'/500');
+  }
+  function show(id,box,msg){$(id+'-e').textContent=msg;box.classList.toggle('bad',!!msg)}
+  function check(el){
+    const v=el.value.trim();let m='';
+    if(el.type=='checkbox')m=el.checked?'':'Tens de aceitar para enviar a candidatura.';
+    else if(!v)m=el.tagName=='SELECT'?'Escolhe uma opção.':el.type=='number'?'Escreve a tua idade em números.':'Preenche este campo.';
+    else if(el.type=='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))m='Escreve um e-mail válido, como nome@exemplo.pt.';
+    else if(el.type=='tel'&&v.replace(/\D/g,'').length<9)m='Escreve um número com pelo menos 9 algarismos.';
+    else if(el.type=='number'&&+v<18)m='Só é possível participar a partir dos 18 anos.';
+    else if(el.type=='number'&&+v>99)m='Confirma a tua idade.';
+    else if(el.minLength>0&&v.length<el.minLength)m='Escreve um pouco mais: faltam '+(el.minLength-v.length)+' caracteres.';
+    show(el.id,el.closest('.fl'),m);return !m;
+  }
+  function group(g){const ok=pickd(g.dataset.g).length>0;show(g.dataset.g,g,ok?'':'Escolhe pelo menos uma opção.');return ok}
+  function valid(st){let first=null;st.querySelectorAll('[required],fieldset').forEach(e=>{const ok=e.tagName=='FIELDSET'?group(e):check(e);if(!ok&&!first)first=e.tagName=='FIELDSET'?e.querySelector('input'):e});if(first)first.focus();return !first}
+  function go(n){cur=n;steps.forEach((x,i)=>x.hidden=i!=n-1);prog.forEach((p,i)=>{p.classList.toggle('on',i==n-1);p.classList.toggle('ok',i<n-1);i==n-1?p.setAttribute('aria-current','step'):p.removeAttribute('aria-current')});
+    $('bBack').hidden=n==1;$('bNext').textContent=n==3?'Enviar candidatura':'Continuar';}
+  function top(el){el.focus({preventScroll:true});form.parentNode.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  form.addEventListener('input',e=>{live();const f=e.target.closest('.fl');if(f&&f.classList.contains('bad'))f.tagName=='FIELDSET'?group(f):check(e.target)});
+  form.addEventListener('focusout',e=>{if(e.target.required&&e.target.type!='checkbox'&&e.target.value.trim())check(e.target)});
+  $('bBack').onclick=()=>{go(cur-1);top(steps[cur-1].querySelector('h3'))};
+  form.addEventListener('submit',e=>{
+    e.preventDefault(); if(!valid(steps[cur-1]))return;
+    if(cur<3){go(cur+1);top(steps[cur-1].querySelector('h3'));return}
+    live();$('dName').textContent=val('aName').split(/\s+/)[0];$('dNum').textContent=num;
+    const dl=$('dSum');dl.textContent='';
+    [['Negócio',val('aIdea')],['Área',val('aArea')],['Edição',ed()],['Duração',pickd('aDur')[0]],['Vai',pickd('aQuem')[0]],['Casa',pickd('aCasa')[0]],['Ajuda do mentor',pickd('ajuda').join(', ')],['Contacto',val('aMail')]].forEach(([k,v])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;dl.append(a,b)});
+    form.hidden=true;$('done').hidden=false;
+    const s=document.createElement('div');s.className='t-stamp go';s.innerHTML='RECEBIDA<small>'+num+'</small>';$('tStampHolder').replaceChildren(s);
+    top($('done'));
+  });
+  $('bNew').onclick=()=>{form.reset();form.querySelectorAll('.err').forEach(x=>x.textContent='');form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));$('tStampHolder').textContent='';$('done').hidden=true;form.hidden=false;go(1);live();top(steps[0].querySelector('h3'))};
+  go(1);live();
+})();
+</script>
+
+</body>
+</html>
